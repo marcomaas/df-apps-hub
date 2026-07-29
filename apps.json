@@ -1,0 +1,25 @@
+{
+  "aktualisiert": "2026-07-29",
+  "hinweis": "Bestandsführung aller gehosteten Datenfreunde-Anwendungen. Einzige Liste — die Übersichtsseite rendert daraus. Gepflegt über den Skill /df-app.",
+  "apps": [
+    {
+      "slug": "waldbraende",
+      "name": "Waldbrände in Frankreich und Spanien",
+      "description": "Kartierte Brandflächen im zeitlichen Verlauf, flächentreu verglichen mit europäischen Städten.",
+      "url": "https://apps.datenfreunde.com",
+      "repo": "https://github.com/marcomaas/fire",
+      "status": "aktiv",
+      "owner": "marco",
+      "created": "2026-07-28",
+      "data_sources": [
+        "Copernicus EMS Rapid Mapping (© Europäische Union)",
+        "OpenStreetMap (ODbL)",
+        "Esri (Reliefkarte)"
+      ],
+      "commercial": false,
+      "automation": "Datenabgleich zweimal täglich, Suche nach neuen Bränden wöchentlich",
+      "review_after": "2026-10-31",
+      "note": "Basiert auf Yosemite Rim Fire von OpenDataCity (2013). Adresse wechselt auf waldbraende.apps.datenfreunde.com, sobald der Wildcard-Eintrag im DNS liegt."
+    }
+  ]
+}

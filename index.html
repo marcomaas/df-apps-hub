@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<title>Anwendungen — Datenfreunde</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Interaktive Anwendungen und Visualisierungen der Datenfreunde.">
+	<meta name="author" content="Datenfreunde">
+
+	<meta property="og:title" content="Anwendungen der Datenfreunde">
+	<meta property="og:type" content="website">
+	<meta property="og:description" content="Interaktive Anwendungen und Visualisierungen der Datenfreunde.">
+	<meta property="og:url" content="https://apps.datenfreunde.com/">
+	<meta name="twitter:card" content="summary">
+
+	<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+	<link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+	<link rel="stylesheet" href="assets/base.css">
+	<style>
+		.wrap { max-width: 900px; margin: 0 auto; padding: var(--spacing-md) var(--spacing-sm) var(--spacing-lg); }
+		.lede { font-size: 19px; border-left: var(--border-width-deco) solid var(--color-yellow);
+		        padding-left: 14px; margin-bottom: var(--spacing-lg); }
+
+		ul.apps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-sm); }
+		li.app { border: 2px solid var(--color-black); box-shadow: var(--shadow-card); padding: 16px 18px; }
+		li.app h2 { font-size: 18px; margin-bottom: 4px; text-transform: none; letter-spacing: 0; }
+		li.app h2 a { text-decoration: none; }
+		li.app h2 a:hover { border-bottom: var(--border-width-deco) solid var(--color-yellow); }
+		li.app p { margin: 0 0 10px; font-size: 15px; }
+		li.app .meta { font-size: 12px; color: var(--color-blue); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+		li.app .badge { font-family: var(--font-headline); font-size: 10px; font-weight: var(--font-weight-bold);
+		                text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid currentColor;
+		                padding: 1px 6px; }
+		li.app[data-status="aktiv"] .badge { color: var(--color-black); background: var(--color-yellow); border-color: var(--color-black); }
+		li.app[data-status="ruhend"], li.app[data-status="abgeschaltet"] { opacity: 0.65; }
+		#leer { color: var(--color-blue); }
+		.sources { font-size: 12px; color: var(--color-blue); margin-top: 6px; }
+	</style>
+</head>
+<body>
+<div class="wrap">
+
+	<header class="df" style="padding-left:0; margin-bottom: var(--spacing-md)">
+		<a class="brand" href="https://www.datenfreunde.com/" target="_blank" rel="noopener" title="Datenfreunde">
+			<img src="assets/df-logo.svg" alt="Datenfreunde">
+		</a>
+		<h1><span class="subject">Anwendungen</span></h1>
+	</header>
+
+	<p class="lede">
+		Interaktive Visualisierungen und Werkzeuge der Datenfreunde. Jede Anwendung läuft unter
+		einer eigenen Adresse und lässt sich in Artikel einbetten.
+	</p>
+
+	<ul class="apps" id="liste">
+		<li id="leer">Lade Verzeichnis …</li>
+	</ul>
+
+	<footer class="df" style="margin-top: var(--spacing-lg)">
+		<a href="https://www.datenfreunde.com/impressum" target="_blank" rel="noopener">Impressum</a> ·
+		<a href="https://www.datenfreunde.com/" target="_blank" rel="noopener">Datenfreunde</a> ·
+		<span id="stand"></span>
+	</footer>
+
+</div>
+
+<script>
+/* Die Liste kommt aus apps.json — dieselbe Datei ist die Bestandsführung, die der
+ * Skill /df-app pflegt. Eine Liste, nicht zwei: sonst driften Übersichtsseite und
+ * Bestand auseinander. */
+fetch('apps.json', { cache: 'no-cache' })
+	.then(function (r) { return r.json(); })
+	.then(function (d) {
+		var liste = document.getElementById('liste');
+		var apps = (d.apps || []).filter(function (a) { return a.status !== 'entwurf'; });
+
+		/* Aktive zuerst, danach alphabetisch — abgeschaltete rutschen nach unten. */
+		var rang = { aktiv: 0, ruhend: 1, abgeschaltet: 2 };
+		apps.sort(function (a, b) {
+			var ra = rang[a.status] === undefined ? 9 : rang[a.status];
+			var rb = rang[b.status] === undefined ? 9 : rang[b.status];
+			return ra - rb || String(a.name).localeCompare(b.name, 'de');
+		});
+
+		if (!apps.length) {
+			document.getElementById('leer').textContent = 'Noch keine Anwendung veröffentlicht.';
+			return;
+		}
+
+		liste.innerHTML = '';
+		apps.forEach(function (a) {
+			var li = document.createElement('li');
+			li.className = 'app';
+			li.setAttribute('data-status', a.status || 'unbekannt');
+
+			var h2 = document.createElement('h2');
+			if (a.status === 'abgeschaltet' || !a.url) {
+				h2.textContent = a.name;
+			} else {
+				var link = document.createElement('a');
+				link.href = a.url;
+				link.textContent = a.name;
+				h2.appendChild(link);
+			}
+			li.appendChild(h2);
+
+			if (a.description) {
+				var p = document.createElement('p');
+				p.textContent = a.description;
+				li.appendChild(p);
+			}
+
+			var meta = document.createElement('div');
+			meta.className = 'meta';
+			var badge = document.createElement('span');
+			badge.className = 'badge';
+			badge.textContent = a.status || 'unbekannt';
+			meta.appendChild(badge);
+			if (a.created) {
+				var seit = document.createElement('span');
+				seit.textContent = 'seit ' + a.created;
+				meta.appendChild(seit);
+			}
+			if (a.automation) {
+				var auto = document.createElement('span');
+				auto.textContent = a.automation;
+				meta.appendChild(auto);
+			}
+			if (a.repo) {
+				var code = document.createElement('a');
+				code.href = a.repo;
+				code.target = '_blank';
+				code.rel = 'noopener';
+				code.textContent = 'Quellcode';
+				meta.appendChild(code);
+			}
+			li.appendChild(meta);
+
+			if (a.data_sources && a.data_sources.length) {
+				var src = document.createElement('div');
+				src.className = 'sources';
+				src.textContent = 'Daten: ' + a.data_sources.join(' · ');
+				li.appendChild(src);
+			}
+
+			liste.appendChild(li);
+		});
+
+		if (d.aktualisiert) {
+			document.getElementById('stand').textContent = 'Stand ' + d.aktualisiert;
+		}
+	})
+	.catch(function (err) {
+		document.getElementById('leer').textContent =
+			'Verzeichnis nicht lesbar (' + err + ').';
+	});
+</script>
+</body>
+</html>
