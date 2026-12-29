@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-11",
+  "aktualisiert": "2026-12-29",
   "hinweis": "Bestandsführung aller gehosteten Datenfreunde-Anwendungen. Einzige Liste — die Übersichtsseite rendert daraus. Gepflegt über den Skill /df-app.",
   "apps": [
     {
@@ -28,7 +28,7 @@
       "url": "https://marcomaas.github.io/jona-raster/",
       "hosting": "GitHub Pages (Vercel-Team ist Hobby, Nutzung ist kommerziell)",
       "repo": "https://github.com/marcomaas/jona-raster",
-      "status": "aktiv",
+      "status": "ruhend",
       "owner": "marco",
       "created": "2026-12-11",
       "data_sources": [
@@ -37,7 +37,8 @@
       ],
       "commercial": true,
       "review_after": "2026-12-31",
-      "note": "Zweck mit dem Seminar am 12.12.2026 erfüllt. Daten in den jona_*-Tabellen erst auf Marcos Ansage löschen."
+      "note": "Ruhend seit 29.12.2026: Zweck mit dem Seminar am 12.12.2026 erfüllt. Auf Marcos Ansage gelöscht: Stimmen, Runden, Vorschläge, Geräte und PIN-Fehlversuche in den jona_*-Tabellen (es lagen nur Probeläufe vom 11.12. vor, Sicherung im Vortragsordner unter nachbereitung/). Kacheln, Linkfundus und Seite bleiben stehen.",
+      "status_seit": "2026-12-29"
     }
   ]
 }
